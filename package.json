@@ -1,0 +1,16 @@
+{
+  "name": "hok-draft-hub",
+  "version": "0.2.0-alpha",
+  "private": true,
+  "description": "HoK Draft Hub — control hub + draft overlay + series ban overlay",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:portable": "tauri build --no-bundle",
+    "icon": "tauri icon src-tauri/icons/source-1024.png",
+    "heroes": "node scripts/gen-heroes.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

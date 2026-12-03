@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HoK Draft Hub — Control</title>
+    <link rel="stylesheet" href="hub.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">HK</span>
+        <span class="brand-text">Draft Hub</span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab" data-tab="setup">Setup</button>
+        <button class="tab active" data-tab="draft">Draft</button>
+        <button class="tab" data-tab="overlay">Overlay</button>
+        <button class="tab" data-tab="series">Series</button>
+        <button class="tab" data-tab="heroes">Heroes</button>
+        <button class="tab" data-tab="assets">Assets</button>
+      </nav>
+      <div class="topbar-status" id="status"></div>
+    </header>
+
+    <main>
+      <section class="pane active" data-pane="draft">
+        <div class="turn-strip">
+          <div class="turn-info">
+            <span class="turn-side" id="turn-side">BLUE</span>
+            <span class="turn-action" id="turn-action">BAN</span>
+            <span class="turn-count" id="turn-count"></span>
+          </div>
+          <div class="turn-actions">
+            <button class="btn" id="prev-turn">← Prev</button>
+            <button class="btn primary" id="next-turn">Next →</button>
+          </div>
+        </div>
+
+        <div class="board">
+          <div class="team-col blue">
+            <div class="team-head">
+              <input class="team-input" id="blue-name" placeholder="Blue Side" />
+              <div class="score-ctrl">
+                <button class="mini" data-score="blue" data-delta="-1">−</button>
+                <span class="score-val" id="blue-score">0</span>
+                <button class="mini" data-score="blue" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Bans</h3>
+              <div class="slot-list" id="blue-bans"></div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Picks</h3>
+              <div class="slot-list" id="blue-picks"></div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Players</h3>
+              <div class="name-list" id="blue-players"></div>
+            </div>
+          </div>
+
+          <div class="team-col red">
+            <div class="team-head">
+              <input class="team-input" id="red-name" placeholder="Red Side" />
+              <div class="score-ctrl">
+                <button class="mini" data-score="red" data-delta="-1">−</button>
+                <span class="score-val" id="red-score">0</span>
+                <button class="mini" data-score="red" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Bans</h3>
+              <div class="slot-list" id="red-bans"></div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Picks</h3>
+              <div class="slot-list" id="red-picks"></div>
+            </div>
+
+            <div class="slot-block">
+              <h3>Players</h3>
+              <div class="name-list" id="red-players"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button class="btn win blue" data-winner="blue">Blue thắng game</button>
+          <button class="btn win red" data-winner="red">Red thắng game</button>
+          <button class="btn ghost" id="undo-lock">Undo game</button>
+          <button class="btn ghost" id="reset-board">Xoá bàn đấu</button>
+          <button class="btn ghost" id="swap-sides">Đổi bên</button>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="setup">
+        <div class="setup-grid">
+          <div class="card">
+            <h2>Chế độ series</h2>
+            <p class="card-note">
+              Khoá sau khi nhập tướng đầu tiên. Reset toàn bộ để đổi.
+            </p>
+            <div class="mode-picker" id="mode-picker">
+              <button class="mode-btn" data-mode="free">
+                <strong>FREE</strong><span>Không khoá giữa các game</span>
+              </button>
+              <button class="mode-btn" data-mode="global">
+                <strong>GLOBAL</strong><span>Đội không được chọn lại tướng của chính mình</span>
+              </button>
+              <button class="mode-btn" data-mode="fearless">
+                <strong>FEARLESS</strong><span>Không đội nào được chọn lại bất kỳ tướng nào đã dùng</span>
+              </button>
+            </div>
+            <div class="lock-note" id="mode-lock-note"></div>
+          </div>
+
+          <div class="card">
+            <h2>Số lượt ban</h2>
+            <p class="card-note">Áp dụng cho mọi game trong series.</p>
+            <div class="seg" id="bans-picker">
+              <button data-bans="4">4 ban / bên</button>
+              <button data-bans="5">5 ban / bên</button>
+            </div>
+            <div class="turn-preview" id="turn-preview"></div>
+          </div>
+
+          <div class="card">
+            <h2>Team &amp; logo</h2>
+            <p class="card-note">Logo vuông, tự letterbox vào ô 64×64.</p>
+            <div class="logo-row">
+              <div class="logo-pick">
+                <span class="logo-label">Blue</span>
+                <div class="logo-preview" id="blue-logo-preview"></div>
+                <input type="file" accept="image/*" id="blue-logo-file" hidden />
+                <button class="btn small" data-logo="blue">Chọn ảnh</button>
+                <button class="btn small ghost" data-logo-clear="blue">Xoá</button>
+              </div>
+              <div class="logo-pick">
+                <span class="logo-label">Red</span>
+                <div class="logo-preview" id="red-logo-preview"></div>
+                <input type="file" accept="image/*" id="red-logo-file" hidden />
+                <button class="btn small" data-logo="red">Chọn ảnh</button>
+                <button class="btn small ghost" data-logo-clear="red">Xoá</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Nhãn game</h2>
+            <p class="card-note">Tự tăng sau mỗi game, vẫn sửa tay được.</p>
+            <input class="text-input" id="game-label" placeholder="GAME 1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="overlay">
+        <div class="setup-grid">
+          <div class="card">
+            <h2>Zoom overlay</h2>
+            <p class="card-note">Scale cả 2 cửa sổ overlay. Mặc định 100%.</p>
+            <div class="zoom-row">
+              <input type="range" id="zoom-range" min="50" max="150" step="5" />
+              <span class="zoom-val" id="zoom-val">100%</span>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="transparent-toggle" checked />
+              <span>Nền trong suốt (bỏ chọn để dùng chroma key xanh)</span>
+            </label>
+          </div>
+
+          <div class="card">
+            <h2>Cửa sổ</h2>
+            <p class="card-note">Ẩn/hiện overlay khi cần dọn màn hình.</p>
+            <div class="win-row">
+              <button class="btn" data-window="draft" data-visible="true">Hiện Draft</button>
+              <button class="btn ghost" data-window="draft" data-visible="false">Ẩn Draft</button>
+            </div>
+            <div class="win-row">
+              <button class="btn" data-window="series" data-visible="true">Hiện Series</button>
+              <button class="btn ghost" data-window="series" data-visible="false">Ẩn Series</button>
+            </div>
+          </div>
+
+          <div class="card danger-card">
+            <h2>Kết thúc</h2>
+            <p class="card-note">
+              Thoát sẽ xoá phiên hiện tại — lần mở sau bắt đầu với bàn trắng.
+              Tướng tự thêm và asset đã thay vẫn được giữ. Nếu app bị đóng ngoài
+              ý muốn, phiên sẽ được khôi phục.
+            </p>
+            <div class="win-row">
+              <button class="btn danger" id="quit-clear">Thoát ứng dụng</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="series">
+        <div class="card">
+          <h2>Series ban</h2>
+          <p class="card-note">
+            Tướng bị khoá bởi GLOBAL/FEARLESS từ các game đã kết thúc.
+          </p>
+          <div class="hist-head" id="series-head"></div>
+          <div class="hist-body" id="series-body"></div>
+          <div class="win-row">
+            <button class="btn ghost" id="undo-from-series">Undo game gần nhất</button>
+            <button class="btn danger" id="reset-all">Reset toàn bộ series</button>
+          </div>
+        </div>
+      </section>
+      <section class="pane" data-pane="heroes">
+        <div class="setup-grid">
+          <div class="card">
+            <h2>Thêm tướng mới</h2>
+            <p class="card-note">
+              Tướng thêm ở đây xuất hiện trong mọi dropdown pick/ban, dùng được
+              ngay mà không cần khởi động lại. Trùng tên sẽ ghi đè tướng cũ.
+            </p>
+
+            <label class="field">
+              <span class="field-label">Tên tướng</span>
+              <input class="text-input" id="hero-name" placeholder="VD: New Hero" />
+            </label>
+
+            <div class="image-fields">
+              <div class="image-field">
+                <span class="field-label">Hình đại diện (icon vuông)</span>
+                <div class="image-drop" id="hero-icon-drop">
+                  <img id="hero-icon-preview" alt="" hidden />
+                  <span class="image-drop-hint" id="hero-icon-hint">Chọn ảnh</span>
+                </div>
+                <input type="file" accept="image/*" id="hero-icon-file" hidden />
+                <button class="btn small" id="hero-icon-choose">Chọn ảnh icon</button>
+              </div>
+
+              <div class="image-field">
+                <span class="field-label">Hình pick (dọc, dùng cho thẻ pick)</span>
+                <div class="image-drop tall" id="hero-pick-drop">
+                  <img id="hero-pick-preview" alt="" hidden />
+                  <span class="image-drop-hint" id="hero-pick-hint">Chọn ảnh</span>
+                </div>
+                <input type="file" accept="image/*" id="hero-pick-file" hidden />
+                <button class="btn small" id="hero-pick-choose">Chọn ảnh pick</button>
+              </div>
+            </div>
+
+            <div class="win-row">
+              <button class="btn primary" id="hero-save">Lưu tướng</button>
+              <button class="btn ghost" id="hero-reset">Xoá form</button>
+            </div>
+            <div class="lock-note" id="hero-form-note"></div>
+          </div>
+
+          <div class="card">
+            <h2>Tướng tuỳ chỉnh</h2>
+            <p class="card-note">
+              Chỉ liệt kê tướng bạn tự thêm. Danh sách gốc nằm trong
+              <code>src/shared/heroes.js</code>.
+            </p>
+            <div class="custom-hero-list" id="custom-hero-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>Thư mục asset tướng</h2>
+            <p class="card-note">
+              App tự quét mọi ảnh trong thư mục <code>heroes</code> cạnh file
+              <code>.exe</code>. Thả thêm ảnh vào đó rồi bấm quét lại — không cần
+              build lại. Một file <code>Tên.png</code> dùng cho cả icon và pick;
+              hoặc tách riêng <code>Tên_icon.png</code> và <code>Tên_pick.png</code>.
+            </p>
+            <div class="asset-key" id="heroes-folder-path"></div>
+            <div class="win-row">
+              <button class="btn" id="heroes-rescan">Quét lại thư mục</button>
+            </div>
+            <div class="lock-note" id="heroes-scan-note"></div>
+            <div class="custom-hero-list" id="folder-hero-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="assets">
+        <div class="card">
+          <h2>Asset overlay</h2>
+          <p class="card-note">
+            Thay ảnh nền, khung ban/pick, bảng tên và nền điểm mà không cần sửa
+            code. Ảnh được nhúng vào phiên nên vẫn còn khi mở lại máy khác.
+          </p>
+          <div class="asset-list" id="asset-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="quit-modal">
+      <div class="modal-box">
+        <h2>Thoát ứng dụng?</h2>
+        <p>
+          Phiên đấu hiện tại sẽ bị xoá — lần mở sau bắt đầu với bàn trắng.
+          Tướng tự thêm và asset đã thay vẫn được giữ lại.
+        </p>
+        <div class="modal-actions">
+          <button class="btn ghost" data-modal="cancel">Huỷ</button>
+          <button class="btn danger" data-modal="quit">Thoát</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script type="module" src="hub.js"></script>
+  </body>
+</html>

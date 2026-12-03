@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HoK Draft Overlay</title>
+    <link rel="stylesheet" href="draft.css" />
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="bar">
+        <div class="upper">
+          <div class="side left">
+            <div class="bans" id="blue-bans"></div>
+            <div class="plate blue-plate">
+              <span class="team-name" id="blue-name">Blue Side</span>
+            </div>
+            <div class="score-box">
+              <span class="score" id="blue-score">00</span>
+            </div>
+          </div>
+
+          <div class="center">
+            <div class="mid-panel" id="mid-panel"></div>
+            <div class="game-label" id="game-label">GAME 1</div>
+            <img class="arrow" id="arrow" src="Assets/Other/Adjustment.gif" alt="" />
+          </div>
+
+          <div class="side right">
+            <div class="score-box">
+              <span class="score" id="red-score">00</span>
+            </div>
+            <div class="plate red-plate">
+              <span class="team-name" id="red-name">Red Side</span>
+            </div>
+            <div class="bans" id="red-bans"></div>
+          </div>
+        </div>
+
+        <div class="lower">
+          <div class="picks left" id="blue-picks"></div>
+          <div class="center-gap">
+            <div class="logo-slot" id="blue-logo"></div>
+            <div class="logo-slot" id="red-logo"></div>
+          </div>
+          <div class="picks right" id="red-picks"></div>
+        </div>
+
+        <div class="names">
+          <div class="names-side" id="blue-names"></div>
+          <div class="names-center"></div>
+          <div class="names-side" id="red-names"></div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="draft.js"></script>
+  </body>
+</html>
