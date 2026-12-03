@@ -1,4 +1,4 @@
-# Builds the portable folder release.
+﻿# Builds the portable folder release.
 #
 # Output: dist-portable/HoK-Draft-Hub/
 #   HoK Draft Hub.exe     the app
@@ -86,47 +86,47 @@ if ($unpaired.Count -gt 0) {
 }
 
 $readme = @'
-HoK Draft Hub - portable
-========================
-Version: __VERSION__
+HoK Draft Hub — phiên bản portable
+==================================
+Phiên bản: __VERSION__
 
-Run:  HoK Draft Hub.exe
+Cách chạy:  nhấn đôi vào file "HoK Draft Hub.exe"
 
-The app opens three windows:
-  - Control Hub   (Setup / Draft / Overlay / Series / Tuong / Assets)
-  - Draft Overlay  (fixed size, drag it into place)
-  - Series Ban     (fixed size, drag it into place)
+Phần mềm mở ra 3 cửa sổ:
+  - Control Hub    bảng điều khiển (Setup / Draft / Overlay / Series / Heroes / Assets)
+  - Draft Overlay  thanh hiển thị lên sóng (kích thước cố định, kéo đi được)
+  - Series Ban     danh sách tướng bị khoá qua các game (kích thước cố định)
 
-Adding heroes
--------------
-Put images in the "heroes" folder next to this file, then open
-Control Hub -> Tuong -> "Quet lai thu muc".
+Thêm tướng mới
+--------------
+Bỏ ảnh tướng vào thư mục "heroes" nằm ngay cạnh file này, sau đó mở
+Control Hub -> tab Heroes -> bấm "Quét lại thư mục".
 
-Naming:
-  Ten.png             one file used as both icon and pick art
-  Ten_icon.png        square portrait
-  Ten_pick.png        tall splash art
+Cách đặt tên:
+  Tên.png             một ảnh dùng cho cả icon và ảnh pick
+  Tên_icon.png        ảnh vuông (icon)
+  Tên_pick.png        ảnh dọc (thẻ pick)
 
-Both an icon and a pick are required for a hero to appear. Existing
-heroes can be overridden by using the same name.
+Cần đủ cả icon và pick thì tướng mới xuất hiện. Dùng tên trùng với
+tướng đã có để thay ảnh của tướng đó.
 
-Saving
-------
-Two files under %APPDATA%\com.hokdrafter.hub\HoK Draft Hub\ :
+Lưu dữ liệu
+-----------
+Hai file trong %APPDATA%\com.hokdrafter.hub\HoK Draft Hub\ :
 
-  session.json   teams, picks, bans, scores, series history
-  config.json    heroes you added, and overlay art you replaced
+  session.json   trận đang đấu: tên đội, tướng, điểm, lịch sử series
+  config.json    tướng bạn tự thêm, và ảnh giao diện bạn đã thay
 
-Closing the app normally clears the session, so the next launch starts
-on a blank board. config.json is kept, so your own heroes and art stay.
+Thoát bình thường sẽ xoá session, nên lần mở sau bắt đầu với bàn trắng.
+File config.json vẫn được giữ, nên tướng và ảnh của bạn không mất.
 
-If the app is closed unexpectedly (crash, power loss), the session is
-restored on the next launch so nothing is lost mid-broadcast.
+Nếu phần mềm bị tắt đột ngột (mất điện, treo máy), trận đang đấu sẽ
+được khôi phục ở lần mở sau — không mất dữ liệu giữa buổi phát sóng.
 
-Requirements
-------------
-Windows 10/11 with WebView2 (preinstalled on current Windows).
-No installer needed.
+Yêu cầu
+-------
+Windows 10/11 có WebView2 (Windows hiện tại đã có sẵn).
+Không cần cài đặt.
 '@
 
 # Stamp the version so the shipped folder can be identified without opening it.
